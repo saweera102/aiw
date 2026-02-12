@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            height: 100vh; 
+            overflow: hidden; 
+            background: #000; 
+            color: white; 
+            font-family: 'Mali', cursive; 
+        }
+
+        /* ===== Background Elements ===== */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #2b001e 0%, #000 80%);
+            z-index: -1;
+        }
+
+        /* ===== หน้าแรก (Landing Page) ===== */
+        #landing-page {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #3d002b, #000);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 100; transition: opacity 1.2s ease, visibility 1.2s; cursor: pointer;
+        }
+        .big-heart { font-size: 8rem; filter: drop-shadow(0 0 20px #ff1493); animation: heartbeat 1.2s infinite; margin-bottom: 20px; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        
+        .for-you-text { 
+            font-size: 3rem; color: #ff66cc; text-shadow: 0 0 10px #ff1493; margin-bottom: 30px; font-weight: 700;
+        }
+
+        .enter-btn { padding: 15px 40px; font-size: 1.2rem; background: transparent; color: white; border: 2px solid #ff66cc; border-radius: 50px; cursor: pointer; transition: all 0.3s; z-index: 101; font-family: 'Mali', cursive; }
+        .enter-btn:hover { background: #ff66cc; box-shadow: 0 0 30px #ff66cc; transform: scale(1.1); }
+
+        /* ===== หน้าหลัก (Main Content) ===== */
+        #main-content {
+            height: 100vh; width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 2s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .valentine-header {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ff69b4;
+            text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493;
+            margin-bottom: 30px;
+            animation: floatingBounce 2.5s ease-in-out infinite alternate;
+            z-index: 10;
+            text-align: center;
+        }
+
+        @keyframes floatingBounce {
+            from { transform: translateY(0) rotate(-1deg); }
+            to { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .container {
+            position: relative; width: 85%; max-width: 500px; padding: 50px 20px;
+            background: rgba(30, 0, 50, 0.7); border-radius: 40px;
+            box-shadow: 0 0 50px rgba(255, 20, 147, 0.3);
+            display: flex; justify-content: center; align-items: center; flex-direction: column;
+            z-index: 5; border: 2px solid rgba(255,102,204,0.2); backdrop-filter: blur(15px);
+        }
+
+        .container.shake { animation: shakeBox 0.1s infinite; border-color: #ff1493; }
+        @keyframes shakeBox { 0% { transform: translate(2px, 2px); } 50% { transform: translate(-2px, -2px); } 100% { transform: translate(2px, -2px); } }
+
+        .iu-jiw-name {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(255,20,147,1));
+            animation: floatName 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatName {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .heart-button { font-size: 5.5rem; background: none; border: none; cursor: pointer; animation: pulse 1.2s infinite; filter: drop-shadow(0 0 15px #ff0000); transition: transform 0.1s; }
+        .heart-button:active { transform: scale(0.8); }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+        /* แมวและเอฟเฟค */
+        .cat-box { position: fixed; bottom: 30px; width: 140px; z-index: 10; transition: transform 0.1s; }
+        .left-box { left: 40px; } .left-box img { transform: scaleX(-1); }
+        .right-box { right: 40px; } .cat-box img { width: 100%; border-radius: 10px; box-shadow: 0 0 20px rgba(255,20,147,0.5); }
+        
+        .bullet-heart { position: fixed; pointer-events: none; z-index: 20; font-size: 25px; filter: drop-shadow(0 0 5px #fff); }
+        .love-msg { position: fixed; pointer-events: none; z-index: 200; font-family: 'Mali', cursive; font-weight: bold; color: #fff; text-shadow: 0 0 10px #ff1493; }
+
+        /* Floating Stars/Hearts for Background */
+        .floating-particle {
+            position: fixed;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body onclick="playMusic1()" onmousemove="playMusic1()" ontouchstart="playMusic1()">
+
+    <div class="bg-gradient"></div>
+    <div id="bg-particles"></div>
+
+    <audio id="music1" loop><source src="ss1.mp3" type="audio/mpeg"></audio>
+    <audio id="music2" loop><source src="ss2.mp3" type="audio/mpeg"></audio>
+
+    <div id="landing-page">
+        <div class="big-heart">💖</div>
+        <div class="for-you-text">For You</div>
+        <button class="enter-btn" onclick="goToMain(event)">แตะเพื่อรับความรัก✨</button>
+    </div>
+
+    <div id="main-content">
+        <h1 class="valentine-header">✨ Happy Valentine's Day ✨</h1>
+
+        <div class="container" id="main-container">
+            <div class="iu-jiw-name">Aiwjiw 💕</div>
+            <button class="heart-button" onclick="burstLoveMessages(event)">❤️</button>
+        </div>
+
+        <div class="cat-box left-box" id="cat-left">
+            <img src="1.gif" onerror="this.src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXFmZzRyeGZ6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3o7TKMGpxxWl9Gv3S8/giphy.gif'">
+        </div>
+        <div class="cat-box right-box" id="cat-right">
+            <img src="1.gif" onerror="this.src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXFmZzRyeGZ6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/3o7TKMGpxxWl9Gv3S8/giphy.gif'">
+        </div>
+    </div>
+
+    <script>
+        let music1Played = false;
+        const quotes = ["I love you", "คิดถึงจังเลย", "อิ๋วจิ๋วน่ารักที่สุด", "เก่งที่สุดเลยนะ", "รักนะจุ๊บๆ", "Happy Valentine's!", "ที่สุดของใจเค้าเลย"];
+
+        // สร้างดาวและหัวใจจางๆ ในพื้นหลัง
+        function initBackground() {
+            const container = document.getElementById('bg-particles');
+            const count = 60;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                const isHeart = Math.random() > 0.7;
+                p.className = 'floating-particle';
+                p.innerHTML = isHeart ? '💗' : '';
+                if(!isHeart) {
+                    p.style.width = Math.random() * 3 + 'px';
+                    p.style.height = p.style.width;
+                    p.style.boxShadow = '0 0 10px #fff';
+                } else {
+                    p.style.background = 'none';
+                    p.style.fontSize = Math.random() * 15 + 10 + 'px';
+                }
+                
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                
+                container.appendChild(p);
+                
+                animateParticle(p);
+            }
+        }
+
+        function animateParticle(p) {
+            const duration = 10000 + Math.random() * 20000;
+            p.animate([
+                { transform: 'translateY(0) translateX(0)', opacity: Math.random() },
+                { transform: `translateY(-100vh) translateX(${Math.random() * 100 - 50}px)`, opacity: 0 }
+            ], { duration: duration, iterations: Infinity });
+        }
+
+        function playMusic1() {
+            if (!music1Played) {
+                document.getElementById('music1').play().then(() => music1Played = true).catch(() => {});
+            }
+        }
+
+        function goToMain(event) {
+            event.stopPropagation();
+            document.getElementById('music1').pause();
+            document.getElementById('music2').play().catch(() => {});
+            createBurstEffect(event.clientX, event.clientY);
+            document.getElementById('landing-page').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('landing-page').style.visibility = 'hidden';
+                document.getElementById('main-content').style.opacity = '1';
+                initBackground(); // เริ่มแสดงพื้นหลังเมื่อเข้าหน้าหลัก
+                startRapidFire();
+            }, 600);
+        }
+
+        function startRapidFire() {
+            setInterval(() => { shootHeart('left'); setTimeout(() => shootHeart('right'), 150); }, 400);
+        }
+
+        function shootHeart(side) {
+            const cat = document.getElementById('cat-' + side);
+            const container = document.getElementById('main-container');
+            const catRect = cat.getBoundingClientRect();
+            const targetRect = container.getBoundingClientRect();
+
+            cat.style.transform = side === 'left' ? 'translateX(-15px) scale(1.1)' : 'translateX(15px) scale(1.1)';
+            setTimeout(() => cat.style.transform = 'scale(1)', 100);
+
+            const heart = document.createElement('div');
+            heart.className = 'bullet-heart';
+            heart.innerHTML = side === 'left' ? '💖' : '💝';
+            const startX = side === 'left' ? catRect.right - 20 : catRect.left + 20;
+            const startY = catRect.top + 20;
+            heart.style.left = startX + 'px'; heart.style.top = startY + 'px';
+            document.body.appendChild(heart);
+
+            const targetX = targetRect.left + targetRect.width / 2;
+            const targetY = targetRect.top + targetRect.height / 2;
+
+            heart.animate([
+                { transform: 'scale(0.5) rotate(0deg)', opacity: 1 },
+                { transform: `translate(${targetX - startX}px, ${targetY - startY}px) scale(2) rotate(360deg)`, opacity: 1 }
+            ], { duration: 700, easing: 'ease-in' }).onfinish = () => {
+                heart.remove();
+                container.classList.add('shake');
+                setTimeout(() => container.classList.remove('shake'), 100);
+            };
+        }
+
+        function burstLoveMessages(event) {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            createHeartLayer(centerX, centerY, 15, 140);
+            createHeartLayer(centerX, centerY, 25, 260);
+        }
+
+        function createHeartLayer(cx, cy, count, scale) {
+            for (let i = 0; i < count; i++) {
+                const msg = document.createElement('div');
+                msg.className = 'love-msg';
+                msg.innerHTML = quotes[Math.floor(Math.random() * quotes.length)];
+                document.body.appendChild(msg);
+                const t = (i / count) * (Math.PI * 2);
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                const dx = x * (scale / 10); const dy = y * (scale / 10);
+                msg.animate([
+                    { transform: `translate(-50%, -50%) scale(0)`, left: cx+'px', top: cy+'px', opacity: 0 },
+                    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2)`, left: cx+'px', top: cy+'px', opacity: 1, offset: 0.2 },
+                    { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0)`, left: cx+'px', top: cy+'px', opacity: 0 }
+                ], { duration: 5000 });
+                setTimeout(() => msg.remove(), 5500);
+            }
+        }
+
+        function createBurstEffect(x, y) {
+            for (let i = 0; i < 25; i++) {
+                const h = document.createElement('div');
+                h.innerHTML = '💖'; h.style.position = 'fixed';
+                h.style.left = x + 'px'; h.style.top = y + 'px';
+                document.body.appendChild(h);
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 250;
+                h.animate([
+                    { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+                    { transform: `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(2.5)`, opacity: 0 }
+                ], { duration: 1200 }).onfinish = () => h.remove();
+            }
+        }
+    </script>
+</body>
+</html>
